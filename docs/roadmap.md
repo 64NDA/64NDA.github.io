@@ -11,16 +11,16 @@ A personal site that is both a resume and a place to write: typed content data i
 | # | Branch | What |
 |---|---|---|
 | 0 | `docs/plan` | This roadmap and ADR 0002 |
-| 1 | `feat/layout` | Real `layout.tsx` (metadata from `profile`), tidy fonts, base styles, header nav (Home / Writing / Resume) and footer; remove template assets, real favicon |
+| 1 | `feat/layout` | Real `layout.tsx` (metadata from `profile`), tidy fonts, base styles, header nav (Projects / Blog / Resume) and footer; remove template assets, real favicon |
 | 2 | `feat/home` | Home page sections from `src/content`: intro, experience, project cards, publications, education and skills, contact |
 | 3 | `chore/deploy-on-push` | Deploy on every push to `main` instead of manually (replaces the v1 site that is live now; can wait until after step 6) |
-| 4 | `feat/writing` | Markdown renderer basics, `/writing` index with tag filter, `/writing/[slug]`, drafts excluded, sample post, first Vitest tests |
+| 4 | `feat/blog` | Markdown renderer basics, `/blog` index with tag filter, `/blog/[slug]`, drafts excluded, sample post, first Vitest tests |
 | 5 | `feat/post-images` | Images next to posts, copy step, figures with captions, lazy loading |
 | 6 | `feat/directives` | `note`, `figure`, `project`, `diagram` elements; unknown directives fail the build |
 | 7 | `content/case-studies` | Move the OWAI and NBA case studies from `projects.ts` into posts; link cards and experience entries to their posts |
 | 8 | `feat/resume-page` | `/resume` generated from the same data, with a print stylesheet |
 | 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
-| 10 | `feat/seo` | Per-page metadata, sitemap (including posts), robots.txt, RSS feed for writing |
+| 10 | `feat/seo` | Per-page metadata, sitemap (including posts), robots.txt, RSS feed for the blog |
 | 11 | `feat/og-image` | Generated link-preview card |
 | 12 | `feat/theme-toggle` | Manual dark-mode switch |
 | 13 | `feat/interactive` | First interactive elements: `::chart` from data next to a post, `::demo` embed |

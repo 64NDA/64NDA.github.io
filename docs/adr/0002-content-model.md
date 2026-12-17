@@ -18,7 +18,7 @@ Long-form writing also needs a format that is pleasant to write in and stays rea
 |---|---|---|---|
 | Resume line | terse, quantified bullets | `src/content/experience.ts` (`highlights`) | /resume, resume PDF |
 | Web entry | short summary and key facts | `src/content/experience.ts` (`summary`), `src/content/projects.ts` | home page |
-| Post | the full story: why, how, what I learned | `src/content/posts/<slug>/index.md` | /writing/&lt;slug&gt; |
+| Post | the full story: why, how, what I learned | `src/content/posts/<slug>/index.md` | /blog/&lt;slug&gt; |
 
 - Experience and project entries link to their post with an optional `post` field (the post's slug).
 - **Project case studies are posts** tagged `project`. `projects.ts` keeps only what a project card needs. There is no separate `/projects/[slug]` page type.
