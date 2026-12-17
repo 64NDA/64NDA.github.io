@@ -12,6 +12,7 @@ A personal site that is both a resume and a place to write: typed content data i
 |---|---|---|
 | 0 | `docs/plan` | This roadmap and ADR 0002 |
 | 1 | `feat/layout` | Real `layout.tsx` (metadata from `profile`), tidy fonts, base styles, header nav (Projects / Blog / Resume) and footer; remove template assets, real favicon |
+| 1b | `design/foundations` | Pick a visual direction (reference sites), then colours (background, text, muted, one accent; light and dark) as theme variables in `globals.css`, a type scale and spacing; record the choices in `docs/design.md` |
 | 2 | `feat/home` | Home page sections from `src/content`: intro, experience, project cards, publications, education and skills, contact |
 | 3 | `chore/deploy-on-push` | Deploy on every push to `main` instead of manually (replaces the v1 site that is live now; can wait until after step 6) |
 | 4 | `feat/blog` | Markdown renderer basics, `/blog` index with tag filter, `/blog/[slug]`, drafts excluded, sample post, first Vitest tests |
