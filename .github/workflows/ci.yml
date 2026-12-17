@@ -1,0 +1,56 @@
+name: CI and deploy
+
+# Every PR and every push to main is linted, typechecked and built.
+# Deploying is manual for now (Actions tab → "Run workflow" on main), so the placeholder
+# page can't go live by accident. To deploy on every push to main instead, change the two
+# `github.event_name == 'workflow_dispatch'` conditions below to `github.event_name == 'push'`.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v6
+
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # One deploy at a time, and never cancel one half-way.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
