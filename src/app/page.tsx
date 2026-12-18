@@ -4,8 +4,8 @@ import { profile } from "@/content/profile";
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">{profile.name}</h1>
-      <p className="mt-3 opacity-70">{profile.headline}</p>
+      <h1 className="font-serif text-display font-semibold">{profile.name}</h1>
+      <p className="mt-3 text-body text-muted">{profile.headline}</p>
     </main>
   );
 }
