@@ -1,6 +1,6 @@
 # 2. Content model: three tiers, Markdown posts, a build-time renderer
 
-- Status: accepted
+- Status: accepted; routes, custom-element syntax and project case studies amended by [ADR 0003](0003-obsidian-log-and-project-pages.md)
 - Date: 2026-12-17
 - Deciders: Albert Zhou
 
