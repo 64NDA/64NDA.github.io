@@ -1,0 +1,58 @@
+# Design
+
+The visual foundations of the site. The source of truth for the values is `src/app/globals.css`; this page explains them. The prototype lives in Figma ("64nda.github.io: design foundations", frames **Home v2**, **Home v2 · dark**, **Project page**).
+
+## Direction
+
+Minimal and calm, with a little warmth: cool blue-greys carry the page, and one warm colour marks small details. No decoration for its own sake. Inspired by the feel of personal sites like maggieappleton.com, without copying any of them.
+
+## Colour: "Dusk & peach"
+
+Seven roles, each with a light and a dark value. Dark mode follows the visitor's system setting (a manual toggle comes later).
+
+| Role | Light | Dark | Used for |
+|---|---|---|---|
+| `background` | `#F7F9FA` | `#1F2632` | Page |
+| `surface` | `#EEF3F6` | `#293241` | Cards, callouts, metric tiles |
+| `foreground` | `#293241` | `#E8EEF2` | Body text and headings |
+| `muted` | `#5B6577` | `#A3AFBF` | Dates, captions, secondary text |
+| `border` | `#DCE4EA` | `#364154` | Card outlines, dividers, timeline rails |
+| `accent` | `#3D5A80` | `#98C1D9` | Links, active state, work entries |
+| `highlight` | `#D9674D` | `#EE8A70` | Small details only: metrics, tags, milestones, education entries |
+
+Rule of thumb: **links are `accent`, never `highlight`.** The warm colour stays rare so it keeps meaning something.
+
+Source palettes: dusk blue `#3D5A80`, powder blue `#98C1D9`, light cyan `#E0FBFC`, burnt peach `#EE6C4D`, jet black `#293241`.
+
+## Type
+
+| Role | Font | Size / line height |
+|---|---|---|
+| Display (name, project title) | Source Serif 4, semibold | 48px / 1.1 |
+| Heading 1 | Source Serif 4, semibold | 36px / 1.15 |
+| Heading 2 | Source Serif 4, semibold | 24px / 1.25 |
+| Heading 3 | Source Sans 3, semibold | 18px / 1.4 |
+| Body | Source Sans 3 | 17px / 1.65 |
+| Small | Source Sans 3 | 14px / 1.5 |
+| Mono (dates, metrics, nav labels) | JetBrains Mono | 14px / 1.5 |
+
+All three are free Google Fonts, self-hosted at build time by `next/font` (visitors never contact Google).
+
+## Layout
+
+- **Home:** two columns. A sticky **sidebar** (name, one line, nav: Projects / Log / Resume, links, timeline) and a scrolling **main column** (project cards, then the latest Log entries).
+- **Timeline** (sidebar): drawn to scale, two tracks. Education as long bars on the left track (`highlight`), internships as short bars on the right track (`accent`; filled = work, outlined = research), so overlapping periods are visible. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
+- **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`).
+- **Project page:** status and dates, title, tagline, metric tiles, cover image; then the write-up (left) and an optional log, links and stack (right). Projects without a log just show links and stack.
+- **Log:** one stream of dated entries tagged `log` / `essay` / `note`, optionally linked to a project. Short logs show in full; essays and notes show a line and "Read →". Every entry has its own page.
+- Content width: 1040px for single-column pages, sidebar 300px + main 680px on the home page. On small screens the sidebar stacks above the main column.
+
+## Components (Figma ↔ code)
+
+| Figma | Code (planned) |
+|---|---|
+| Colour variables `Light/*`, `Dark/*` | CSS variables in `globals.css` |
+| Text styles | `--text-*` sizes in `globals.css`, `--font-*` families |
+| Project card v2 | `src/components/project-card.tsx` |
+| Timeline (sidebar) | `src/components/timeline.tsx` |
+| Site header / footer | `src/components/site-header.tsx`, `site-footer.tsx` (header becomes the sidebar on the home page) |

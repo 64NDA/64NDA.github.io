@@ -1,41 +1,47 @@
 # Roadmap
 
-A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md).
+A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md), [ADR 0003 (Obsidian, Log, project pages)](adr/0003-obsidian-log-and-project-pages.md). Visual design: [design.md](design.md).
 
 ## Goal
 
-A personal site that is both a resume and a place to write: typed content data is the single source of truth for the home page, the web resume and the resume PDF, and long-form posts are plain Markdown that the site renders with rich, sometimes interactive, elements.
+A personal site that is both a resume and a place to write: typed content data is the single source of truth for the home page, the web resume and the resume PDF; writing happens in an Obsidian vault and reaches the site as reviewed pull requests, rendered with rich, sometimes interactive, elements.
 
-## Steps
+## Done
 
 | # | Branch | What |
 |---|---|---|
-| 0 | `docs/plan` | This roadmap and ADR 0002 |
-| 1 | `feat/layout` | Real `layout.tsx` (metadata from `profile`), tidy fonts, base styles, header nav (Projects / Blog / Resume) and footer; remove template assets, real favicon |
-| 1b | `design/foundations` | Pick a visual direction (reference sites), then colours (background, text, muted, one accent; light and dark) as theme variables in `globals.css`, a type scale and spacing; record the choices in `docs/design.md` |
-| 2 | `feat/home` | Home page sections from `src/content`: intro, experience, project cards, publications, education and skills, contact |
-| 3 | `chore/deploy-on-push` | Deploy on every push to `main` instead of manually (replaces the v1 site that is live now; can wait until after step 6) |
-| 4 | `feat/blog` | Markdown renderer basics, `/blog` index with tag filter, `/blog/[slug]`, drafts excluded, sample post, first Vitest tests |
-| 5 | `feat/post-images` | Images next to posts, copy step, figures with captions, lazy loading |
-| 6 | `feat/directives` | `note`, `figure`, `project`, `diagram` elements; unknown directives fail the build |
-| 7 | `content/case-studies` | Move the OWAI and NBA case studies from `projects.ts` into posts; link cards and experience entries to their posts |
+| 0 | `docs/plan` | Roadmap and ADR 0002 |
+| 1 | `feat/layout` | `layout.tsx` metadata from `profile`, header and footer, template assets removed, AZ favicon |
+| 1b | `design/foundations` | Design prototyped in Figma; `docs/design.md`; ADR 0003; colours (Dusk & peach, light and dark) and fonts (Source Serif 4 / Source Sans 3 / JetBrains Mono) in `globals.css` and `layout.tsx` |
+
+## Next
+
+| # | Branch | What |
+|---|---|---|
+| 2 | `feat/home` | Home page per design: sidebar (name, nav Projects / Log / Resume, links, two-track timeline from `experience.ts` + `education`), project cards; header becomes the sidebar; responsive stacking |
+| 3 | `chore/deploy-on-push` | Deploy on every push to `main` instead of manually (replaces the v1 site that is live now) |
+| 4 | `feat/log` | Markdown renderer basics, `/log` stream, `/log/[slug]` pages, `type` and `project` frontmatter, drafts excluded, sample entries, first Vitest tests; Log section on the home page |
+| 5 | `feat/project-pages` | `/projects/[slug]`: card data + write-up note + optional log column; slim `Project` type, move OWAI and NBA case studies into notes |
+| 6 | `feat/obsidian-syntax` | Callouts, wikilinks, image embeds (images next to notes, copied at build); figures with captions |
+| 7 | `feat/vault-sync` | `npm run sync-vault`: copy `publish: true` notes and their images from the vault to a branch and open a PR; later run by an agent |
 | 8 | `feat/resume-page` | `/resume` generated from the same data, with a print stylesheet |
 | 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
-| 10 | `feat/seo` | Per-page metadata, sitemap (including posts), robots.txt, RSS feed for the blog |
+| 10 | `feat/seo` | Per-page metadata, sitemap, robots.txt, RSS feed for the Log |
 | 11 | `feat/og-image` | Generated link-preview card |
-| 12 | `feat/theme-toggle` | Manual dark-mode switch |
-| 13 | `feat/interactive` | First interactive elements: `::chart` from data next to a post, `::demo` embed |
+| 12 | `feat/theme-toggle` | Manual dark-mode switch on top of the system setting |
+| 13 | `feat/interactive` | First interactive elements: `::chart` from data next to a note, `::demo` embed |
 
 ## Later / ideas
 
-- More elements: video, callout variants.
 - Live project demos, each in its own repo with GitHub Pages (served at `64nda.github.io/<repo>/`), embedded with `::demo`.
-- Site-wide visual polish: motion, transitions, typography.
+- Timeline hover details; compressing older years as it grows.
+- Site-wide visual polish: motion, transitions.
 - 404 page, internal link checker, Prettier, end-to-end tests.
 
 ## Open questions
 
 - Does the generated resume PDF replace the tailored Word resume used for applications, or live alongside it?
+- National Grid ESO is left off the home timeline; keep it in `experience.ts` for the resume or drop it?
 
 ## How each step is done
 

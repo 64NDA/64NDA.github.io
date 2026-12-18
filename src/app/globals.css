@@ -1,20 +1,52 @@
 @import "tailwindcss";
 
+/* Colour roles ("Dusk & peach"). Values and usage rules: docs/design.md. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #f7f9fa;
+  --surface: #eef3f6;
+  --foreground: #293241;
+  --muted: #5b6577;
+  --border: #dce4ea;
+  --accent: #3d5a80;
+  --highlight: #d9674d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1f2632;
+    --surface: #293241;
+    --foreground: #e8eef2;
+    --muted: #a3afbf;
+    --border: #364154;
+    --accent: #98c1d9;
+    --highlight: #ee8a70;
   }
+}
+
+/* Expose the roles and fonts to Tailwind: bg-surface, text-muted, border-border, font-serif, text-h1, ... */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+
+  --font-serif: var(--font-source-serif);
+  --font-sans: var(--font-source-sans);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --text-display: 3rem;
+  --text-display--line-height: 1.1;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
 }
