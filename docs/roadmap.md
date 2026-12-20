@@ -35,6 +35,7 @@ A personal site that is both a resume and a place to write: typed content data i
 
 - Live project demos, each in its own repo with GitHub Pages (served at `64nda.github.io/<repo>/`), embedded with `::demo`.
 - Timeline hover details; compressing older years as it grows.
+- Home sidebar "scroll, then stick": sticky once its bottom is in view (needs a little client JS to measure it).
 - Site-wide visual polish: motion, transitions.
 - 404 page, internal link checker, Prettier, end-to-end tests.
 

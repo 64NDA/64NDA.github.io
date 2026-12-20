@@ -19,6 +19,9 @@ export type Experience = {
   track: Track;
   /** Set to false to keep an entry for the resume but off the home-page timeline. */
   timeline?: boolean;
+  /** Shorter name and role for the home-page timeline, where space is tight. Default: the full ones. */
+  timelineLabel?: string;
+  timelineDetail?: string;
   summary: string;
   highlights: string[];
   stack?: string[];
@@ -33,6 +36,9 @@ export type Education = {
   track: Track;
   /** Set to false to keep an entry for the resume but off the home-page timeline. */
   timeline?: boolean;
+  /** Shorter name and role for the home-page timeline, where space is tight. Default: the full ones. */
+  timelineLabel?: string;
+  timelineDetail?: string;
   detail?: string;
 };
 

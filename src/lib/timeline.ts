@@ -4,8 +4,12 @@ import type { Track } from "@/content/types";
 import { currentMonth, parseMonth, toMonthIndex } from "./dates";
 
 export type TimelineEntry = {
+  /** Full name and role, for the screen-reader list. */
   label: string;
   detail: string;
+  /** What the drawing shows: `timelineLabel`/`timelineDetail` from the content, or the full ones. */
+  shortLabel: string;
+  shortDetail: string;
   /** Shown as written, e.g. "2023 – 2026" or "2026 – now". */
   years: string;
   /** Month indexes (see toMonthIndex); `end` is clamped to the current month. */
@@ -47,7 +51,14 @@ export function getTimeline(nowDate?: Date): TimelineEntry[] {
     .filter((e) => e.timeline !== false)
     .map((e) =>
       entry(
-        { label: e.institution, detail: e.qualification, track: e.track, kind: "education" },
+        {
+          label: e.institution,
+          detail: e.qualification,
+          shortLabel: e.timelineLabel ?? e.institution,
+          shortDetail: e.timelineDetail ?? e.qualification,
+          track: e.track,
+          kind: "education",
+        },
         e.start,
         e.end,
         now,
@@ -56,7 +67,19 @@ export function getTimeline(nowDate?: Date): TimelineEntry[] {
   const fromExperience = experience
     .filter((e) => e.timeline !== false)
     .map((e) =>
-      entry({ label: e.organisation, detail: e.role, track: e.track, kind: e.kind }, e.start, e.end, now),
+      entry(
+        {
+          label: e.organisation,
+          detail: e.role,
+          shortLabel: e.timelineLabel ?? e.organisation,
+          shortDetail: e.timelineDetail ?? e.role,
+          track: e.track,
+          kind: e.kind,
+        },
+        e.start,
+        e.end,
+        now,
+      ),
     );
   return [...fromEducation, ...fromExperience].sort((a, b) => b.end - a.end || b.start - a.start);
 }

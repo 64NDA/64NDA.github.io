@@ -62,6 +62,8 @@ export const experience: Experience[] = [
     end: "Sep 2023",
     kind: "research",
     track: "short",
+    timelineLabel: "ETH Zürich, SAFARI",
+    timelineDetail: "Research Intern",
     summary: "DRAM retention failures, supervised by Prof. Onur Mutlu.",
     highlights: [
       "Designed and ran experiments on how refresh interval and temperature affect DRAM retention failure rates.",

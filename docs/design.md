@@ -40,7 +40,7 @@ All three are free Google Fonts, self-hosted at build time by `next/font` (visit
 
 ## Layout
 
-- **Home:** two columns. A sticky **sidebar** (name, one line, nav: Projects / Log / Resume, links, timeline) and a scrolling **main column** (project cards, then the latest Log entries).
+- **Home:** two columns. A **sidebar** (name, one line, nav: Projects / Log / Resume, links, timeline) and a **main column** (project cards, then the latest Log entries). The sidebar scrolls with the page for now; making it stick once its bottom is in view is later polish.
 - **Timeline** (sidebar): drawn to scale, two tracks set by hand per entry (`track` in the content): long-term positions (degrees, long jobs) on the left, short-term ones (internships) on the right, so overlapping periods are visible. Colour by kind: education `highlight`, industry filled `accent`, research outlined `accent`. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
 - **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`).
 - **Project page:** status and dates, title, tagline, metric tiles, cover image; then the write-up (left) and an optional log, links and stack (right). Projects without a log just show links and stack.

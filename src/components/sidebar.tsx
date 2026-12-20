@@ -1,7 +1,7 @@
+import { Timeline } from "@/components/timeline";
 import { profile } from "@/content/profile";
 
-// Home page sidebar (Figma "Home v2 · dark", "Sidebar (sticky)"): who, nav, links.
-// The timeline is added below the divider in the next step.
+// Home page sidebar (Figma "Home v2 · dark", "Sidebar (sticky)"): who, nav, links, timeline.
 // Plain <a> throughout: #projects is on this page, the resume is a PDF, and /log/ doesn't
 // exist yet (roadmap 4); switch Log to next/link when it does.
 const nav = [
@@ -58,6 +58,8 @@ export function Sidebar() {
       </ul>
 
       <hr className="border-border" />
+
+      <Timeline />
     </div>
   );
 }
