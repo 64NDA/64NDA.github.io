@@ -9,12 +9,6 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // The scaffold's `cacheComponents` and `partialPrefetching` were removed: Next 16.5
   // refuses them with `output: "export"` (they need a server).
-  experimental: {
-    // Don't persist Turbopack's dev cache to `.next/dev/cache`: the repo sits on a USB SSD that
-    // drops out under the heavy cache I/O, and a stale cache once served an old globals.css.
-    // Costs slower dev-server restarts only.
-    turbopackFileSystemCacheForDev: false,
-  },
   turbopack: {
     rules: {
       "*.css": {
