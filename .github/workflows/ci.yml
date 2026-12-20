@@ -1,13 +1,15 @@
 name: CI and deploy
 
 # Every PR and every push to main is linted, typechecked and built.
-# Deploying is manual for now (Actions tab → "Run workflow" on main), so the placeholder
-# page can't go live by accident. To deploy on every push to main instead, change the two
-# `github.event_name == 'workflow_dispatch'` conditions below to `github.event_name == 'push'`.
+# Pushes to main also deploy to GitHub Pages; PRs only build.
+# A monthly rebuild keeps build-time dates current (the timeline's "now"), and
+# Actions tab → "Run workflow" on main redeploys by hand.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 6 1 * *" # 06:00 UTC on the 1st of each month
   workflow_dispatch:
 
 permissions:
@@ -29,16 +31,16 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
-      - if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
 
-      - if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
