@@ -19,17 +19,14 @@ export function ProjectCard({ project }: { project: Project }) {
       rel="noreferrer"
       className="group flex flex-col overflow-hidden rounded-md bg-surface transition-colors hover:bg-border/60"
     >
-      {/* Diagram covers show just this block until a diagram component exists. */}
       <div className="relative aspect-[2/1] bg-border">
-        {"src" in cover && (
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            sizes="(min-width: 1024px) 332px, 100vw"
-            className="object-cover object-top"
-          />
-        )}
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          fill
+          sizes="(min-width: 1024px) 332px, 100vw"
+          className="object-cover object-top"
+        />
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">

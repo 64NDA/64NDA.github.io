@@ -38,8 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${sourceSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      {/* Bare on purpose: the home page brings its own sidebar; SiteHeader/SiteFooter return
-          on later pages (Log, project pages) through their own layouts. */}
+      {/* Bare on purpose: the home page brings its own sidebar; later pages (Log, project
+          pages) add their own header through their own layouts. */}
       <body className="min-h-full bg-background font-sans text-foreground">{children}</body>
     </html>
   );

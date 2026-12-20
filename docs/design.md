@@ -55,4 +55,4 @@ All three are free Google Fonts, self-hosted at build time by `next/font` (visit
 | Text styles | `--text-*` sizes in `globals.css`, `--font-*` families |
 | Project card v2 | `src/components/project-card.tsx` |
 | Timeline (sidebar) | `src/components/timeline.tsx` |
-| Site header / footer | `src/components/site-header.tsx`, `site-footer.tsx` (header becomes the sidebar on the home page) |
+| Sidebar | `src/components/sidebar.tsx` (home page; other pages get their own header later) |

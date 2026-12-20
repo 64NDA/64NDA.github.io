@@ -74,8 +74,7 @@ export type Project = {
   metrics: Metric[];
   stack: string[];
   links: Link[];
-  /** Either a screenshot or the name of a diagram component rendered in its place. */
-  cover: ProjectImage | { diagram: "owai" };
+  cover: ProjectImage;
   problem: string;
   approach: string[];
   results: string[];

@@ -10,7 +10,6 @@ export const profile = {
   role: "Student",
   email: "albertzhou64@gmail.com",
   headline: "Software engineering student at CMU.",
-  intro: "",
   resumePdf: "/resume/Albert_Zhou_Resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/64NDA" },
