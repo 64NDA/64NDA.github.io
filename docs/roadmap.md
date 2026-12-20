@@ -14,12 +14,12 @@ A personal site that is both a resume and a place to write: typed content data i
 | 1 | `feat/layout` | `layout.tsx` metadata from `profile`, header and footer, template assets removed, AZ favicon |
 | 1b | `design/foundations` | Design prototyped in Figma; `docs/design.md`; ADR 0003; colours (Dusk & peach, light and dark) and fonts (Source Serif 4 / Source Sans 3 / JetBrains Mono) in `globals.css` and `layout.tsx` |
 | 2 | `feat/home` | Home page per design: sidebar (name, nav, links, two-track timeline to scale, server-rendered), project cards; always dark; bare root layout, header/footer removed; `track`, `timeline`, `timelineLabel` and `status` in the content |
+| 3 | `chore/deploy-on-push` | Deploy on every push to `main` and monthly (v1 site replaced); `/resume/` redirects to the PDF and the Log nav item is hidden until their pages exist |
 
 ## Next
 
 | # | Branch | What |
 |---|---|---|
-| 3 | `chore/deploy-on-push` | Deploy on every push to `main` (replaces the v1 site that is live now), plus a monthly rebuild so build-time dates stay current; stopgaps for v1 URLs: `/resume/` redirects to the PDF, Log nav item hidden |
 | 4 | `feat/log` | Markdown renderer basics, `/log` stream, `/log/[slug]` pages, `type` and `project` frontmatter, drafts excluded, entries written by hand in the repo for now, first Vitest tests; Log section on the home page; brings back the Log nav item |
 | 5 | `feat/project-pages` | `/projects/[slug]`: card data + write-up note + optional log column; slim `Project` type, move OWAI and NBA case studies into notes; cards link to their page (restores v1's project URLs) |
 | 8 | `feat/resume-page` | First: content dates as `{ year, month }` instead of `"Jun 2025"` (typos caught by `tsc` at the exact line; drops `parseMonth`). Then `/resume` generated from the same data, with a print stylesheet; replaces the `/resume/` redirect |
