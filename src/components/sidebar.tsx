@@ -23,14 +23,14 @@ export function Sidebar() {
         <ul className="flex flex-col gap-3">
           {nav.map((item) => (
             <li key={item.href}>
-              {/* The rule widens on hover (Figma shows it 40px for the current section). */}
+              {/* On hover the rule widens and turns highlight: Figma's look for the current section. */}
               <a
                 href={item.href}
                 className="group flex items-center gap-3 font-mono text-small uppercase text-muted transition-colors hover:text-foreground"
               >
                 <span
                   aria-hidden
-                  className="h-[1.5px] w-5 bg-current transition-[width] group-hover:w-10"
+                  className="h-[1.5px] w-5 bg-current transition-all group-hover:w-10 group-hover:bg-highlight"
                 />
                 {item.label}
               </a>

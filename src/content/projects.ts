@@ -19,7 +19,10 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "YOLO (Ultralytics)", "OCR", "RAG", "FAISS", "LLM APIs", "Streamlit"],
     links: [{ label: "Source on GitHub", href: "https://github.com/64NDA/OWAI" }],
-    cover: { diagram: "owai" },
+    cover: {
+      src: "/projects/owai-splash.webp",
+      alt: "OWAI app: analysis settings beside an Overwatch match video, with a detected event captioned on screen.",
+    },
     problem:
       "Reviewing your own footage is the most useful thing a competitive player can do, and the most tedious. " +
       "General-purpose chatbots can talk about the game, but they haven't seen your match, so their advice is generic.",

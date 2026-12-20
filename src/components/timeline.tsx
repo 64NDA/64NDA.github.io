@@ -66,7 +66,7 @@ export function Timeline() {
       </ol>
 
       <div aria-hidden className="relative mt-2 font-mono text-small text-muted" style={{ height }}>
-        <span className="absolute left-1" style={{ top: NOW_Y - 10.5 }}>
+        <span className="absolute left-1 text-highlight" style={{ top: NOW_Y - 10.5 }}>
           now
         </span>
 

@@ -1,4 +1,6 @@
+import { ProjectCard } from "@/components/project-card";
 import { Sidebar } from "@/components/sidebar";
+import { projects } from "@/content/projects";
 
 // Home page shell: 300px sidebar + 680px main column (docs/design.md, "Layout"),
 // 80px apart and 72px from the top, as in the Figma frame. Below lg the sidebar stacks on top.
@@ -14,11 +16,17 @@ export default function Home() {
       </aside>
 
       <main className="pb-18 lg:py-18">
-        {/* Placeholder until the project cards. */}
         <section id="projects" aria-labelledby="projects-heading">
           <h2 id="projects-heading" className="font-serif text-h2 font-semibold">
             Projects
           </h2>
+          <ul className="mt-5 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+            {projects.map((project) => (
+              <li key={project.slug} className="flex">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </div>
