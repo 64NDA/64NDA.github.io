@@ -8,7 +8,7 @@ Minimal and calm, with a little warmth: cool blue-greys carry the page, and one 
 
 ## Colour: "Dusk & peach"
 
-Seven roles, each with a light and a dark value. Dark mode follows the visitor's system setting (a manual toggle comes later).
+Seven roles, each with a light and a dark value. The site is always dark for now; the light values are kept in `globals.css` under `:root[data-theme="light"]` for the theme toggle (roadmap step 12).
 
 | Role | Light | Dark | Used for |
 |---|---|---|---|
@@ -41,7 +41,7 @@ All three are free Google Fonts, self-hosted at build time by `next/font` (visit
 ## Layout
 
 - **Home:** two columns. A sticky **sidebar** (name, one line, nav: Projects / Log / Resume, links, timeline) and a scrolling **main column** (project cards, then the latest Log entries).
-- **Timeline** (sidebar): drawn to scale, two tracks. Education as long bars on the left track (`highlight`), internships as short bars on the right track (`accent`; filled = work, outlined = research), so overlapping periods are visible. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
+- **Timeline** (sidebar): drawn to scale, two tracks set by hand per entry (`track` in the content): long-term positions (degrees, long jobs) on the left, short-term ones (internships) on the right, so overlapping periods are visible. Colour by kind: education `highlight`, industry filled `accent`, research outlined `accent`. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
 - **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`).
 - **Project page:** status and dates, title, tagline, metric tiles, cover image; then the write-up (left) and an optional log, links and stack (right). Projects without a log just show links and stack.
 - **Log:** one stream of dated entries tagged `log` / `essay` / `note`, optionally linked to a project. Short logs show in full; essays and notes show a line and "Read →". Every entry has its own page.

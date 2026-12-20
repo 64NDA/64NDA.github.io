@@ -1,7 +1,21 @@
 @import "tailwindcss";
 
-/* Colour roles ("Dusk & peach"). Values and usage rules: docs/design.md. */
+/* Colour roles ("Dusk & peach"). Values and usage rules: docs/design.md.
+   The site is always dark for now; the light values wait for the theme toggle (roadmap). */
 :root {
+  color-scheme: dark;
+  --background: #1f2632;
+  --surface: #293241;
+  --foreground: #e8eef2;
+  --muted: #a3afbf;
+  --border: #364154;
+  --accent: #98c1d9;
+  --highlight: #ee8a70;
+}
+
+/* Unused until the toggle sets data-theme="light" on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
   --background: #f7f9fa;
   --surface: #eef3f6;
   --foreground: #293241;
@@ -9,18 +23,6 @@
   --border: #dce4ea;
   --accent: #3d5a80;
   --highlight: #d9674d;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1f2632;
-    --surface: #293241;
-    --foreground: #e8eef2;
-    --muted: #a3afbf;
-    --border: #364154;
-    --accent: #98c1d9;
-    --highlight: #ee8a70;
-  }
 }
 
 /* Expose the roles and fonts to Tailwind: bg-surface, text-muted, border-border, font-serif, text-h1, ... */
