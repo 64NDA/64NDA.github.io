@@ -26,6 +26,7 @@ export const education: Education[] = [
     location: "Mountain View, CA",
     start: "Aug 2026",
     end: "Jan 2028",
+    track: "long",
     detail: "Expected January 2028.",
   },
   {
@@ -34,6 +35,7 @@ export const education: Education[] = [
     location: "Coventry, UK",
     start: "Sep 2023",
     end: "Jun 2026",
+    track: "long",
     detail:
       "Computer Architecture, Artificial Intelligence, Machine Learning, Computer Graphics, Algorithms, " +
       "Compiler Design, Operating Systems and Networks, Database Systems.",

@@ -3,6 +3,12 @@ export type Link = {
   href: string;
 };
 
+/**
+ * Which side of the home-page timeline an entry sits on: "long" for long-term positions
+ * (degrees, permanent jobs), "short" for short ones (internships). Set by hand per entry.
+ */
+export type Track = "long" | "short";
+
 export type Experience = {
   organisation: string;
   role: string;
@@ -10,6 +16,9 @@ export type Experience = {
   start: string;
   end: string;
   kind: "industry" | "research";
+  track: Track;
+  /** Set to false to keep an entry for the resume but off the home-page timeline. */
+  timeline?: boolean;
   summary: string;
   highlights: string[];
   stack?: string[];
@@ -21,6 +30,9 @@ export type Education = {
   location: string;
   start: string;
   end: string;
+  track: Track;
+  /** Set to false to keep an entry for the resume but off the home-page timeline. */
+  timeline?: boolean;
   detail?: string;
 };
 
@@ -49,6 +61,7 @@ export type Project = {
   title: string;
   tagline: string;
   period: string;
+  status: "active" | "finished";
   role: string;
   /** Shown on the home page card and in the page's metadata. */
   summary: string;

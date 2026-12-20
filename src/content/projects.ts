@@ -7,6 +7,7 @@ export const projects: Project[] = [
     title: "OWAI",
     tagline: "AI coaching from raw Overwatch gameplay footage",
     period: "Sep 2025 – Jun 2026",
+    status: "finished",
     role: "Final-year dissertation",
     summary:
       "Computer vision turns match footage into a timeline of game events. A retrieval-augmented LLM then " +
@@ -39,6 +40,7 @@ export const projects: Project[] = [
     title: "NBA Match Predictor",
     tagline: "Win probabilities from who's actually playing tonight",
     period: "Jul 2024 – Sep 2026",
+    status: "active",
     role: "Personal project",
     summary:
       "Player impact ratings from 423k on-court stints, combined with a learned model of the official injury report " +
