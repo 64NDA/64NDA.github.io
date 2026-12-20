@@ -9,6 +9,7 @@ export const experience: Experience[] = [
     start: "Jun 2025",
     end: "Sep 2025",
     kind: "industry",
+    track: "short",
     summary:
       "Built an agentic AI assistant for the AWS Billing team that troubleshoots service tickets on its own. " +
       "The team adopted it into their triage workflow.",
@@ -27,6 +28,7 @@ export const experience: Experience[] = [
     start: "Jul 2024",
     end: "Oct 2024",
     kind: "research",
+    track: "short",
     summary: "Foundation models and their use in histopathology.",
     highlights: [
       "Prepared training data and wrote a program to format and process whole-slide image data.",
@@ -37,11 +39,13 @@ export const experience: Experience[] = [
   },
   {
     organisation: "National Grid ESO",
+    timeline: false,
     role: "Intern",
     location: "Wokingham, UK",
     start: "Mar 2024",
     end: "Apr 2024",
     kind: "industry",
+    track: "short",
     summary: "Energy data processing and battery-efficiency modelling for the electricity system operator.",
     highlights: [
       "Wrote a program to process battery data: state of charge, metered MW and energy available (MWh).",
@@ -57,6 +61,9 @@ export const experience: Experience[] = [
     start: "Aug 2023",
     end: "Sep 2023",
     kind: "research",
+    track: "short",
+    timelineLabel: "ETH Zürich, SAFARI",
+    timelineDetail: "Research Intern",
     summary: "DRAM retention failures, supervised by Prof. Onur Mutlu.",
     highlights: [
       "Designed and ran experiments on how refresh interval and temperature affect DRAM retention failure rates.",

@@ -7,6 +7,7 @@ export const projects: Project[] = [
     title: "OWAI",
     tagline: "AI coaching from raw Overwatch gameplay footage",
     period: "Sep 2025 – Jun 2026",
+    status: "finished",
     role: "Final-year dissertation",
     summary:
       "Computer vision turns match footage into a timeline of game events. A retrieval-augmented LLM then " +
@@ -18,7 +19,10 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "YOLO (Ultralytics)", "OCR", "RAG", "FAISS", "LLM APIs", "Streamlit"],
     links: [{ label: "Source on GitHub", href: "https://github.com/64NDA/OWAI" }],
-    cover: { diagram: "owai" },
+    cover: {
+      src: "/projects/owai-splash.webp",
+      alt: "OWAI app: analysis settings beside an Overwatch match video, with a detected event captioned on screen.",
+    },
     problem:
       "Reviewing your own footage is the most useful thing a competitive player can do, and the most tedious. " +
       "General-purpose chatbots can talk about the game, but they haven't seen your match, so their advice is generic.",
@@ -39,6 +43,7 @@ export const projects: Project[] = [
     title: "NBA Match Predictor",
     tagline: "Win probabilities from who's actually playing tonight",
     period: "Jul 2024 – Sep 2026",
+    status: "active",
     role: "Personal project",
     summary:
       "Player impact ratings from 423k on-court stints, combined with a learned model of the official injury report " +

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { profile, site } from "@/content/profile";
 import "./globals.css";
 
@@ -40,11 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${sourceSerif.variable} ${sourceSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
+      {/* Bare on purpose: the home page brings its own sidebar; later pages (Log, project
+          pages) add their own header through their own layouts. */}
+      <body className="min-h-full bg-background font-sans text-foreground">{children}</body>
     </html>
   );
 }
