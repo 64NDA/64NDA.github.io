@@ -1,6 +1,6 @@
 # Roadmap
 
-A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md), [ADR 0003 (Obsidian, Log, project pages)](adr/0003-obsidian-log-and-project-pages.md). Visual design: [design.md](design.md).
+A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Rows are in the order they'll be built; numbers stay fixed because code comments refer to them ("roadmap 4"). Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md), [ADR 0003 (Obsidian, Log, project pages)](adr/0003-obsidian-log-and-project-pages.md). Visual design: [design.md](design.md).
 
 ## Goal
 
@@ -13,22 +13,22 @@ A personal site that is both a resume and a place to write: typed content data i
 | 0 | `docs/plan` | Roadmap and ADR 0002 |
 | 1 | `feat/layout` | `layout.tsx` metadata from `profile`, header and footer, template assets removed, AZ favicon |
 | 1b | `design/foundations` | Design prototyped in Figma; `docs/design.md`; ADR 0003; colours (Dusk & peach, light and dark) and fonts (Source Serif 4 / Source Sans 3 / JetBrains Mono) in `globals.css` and `layout.tsx` |
+| 2 | `feat/home` | Home page per design: sidebar (name, nav, links, two-track timeline to scale, server-rendered), project cards; always dark; bare root layout, header/footer removed; `track`, `timeline`, `timelineLabel` and `status` in the content |
 
 ## Next
 
 | # | Branch | What |
 |---|---|---|
-| 2 | `feat/home` | Home page per design: sidebar (name, nav Projects / Log / Resume, links, two-track timeline from `experience.ts` + `education`), project cards; header becomes the sidebar; responsive stacking |
-| 3 | `chore/deploy-on-push` | Deploy on every push to `main` instead of manually (replaces the v1 site that is live now) |
-| 4 | `feat/log` | Markdown renderer basics, `/log` stream, `/log/[slug]` pages, `type` and `project` frontmatter, drafts excluded, sample entries, first Vitest tests; Log section on the home page |
-| 5 | `feat/project-pages` | `/projects/[slug]`: card data + write-up note + optional log column; slim `Project` type, move OWAI and NBA case studies into notes |
+| 3 | `chore/deploy-on-push` | Deploy on every push to `main` (replaces the v1 site that is live now), plus a monthly rebuild so build-time dates stay current; stopgaps for v1 URLs: `/resume/` redirects to the PDF, Log nav item hidden |
+| 4 | `feat/log` | Markdown renderer basics, `/log` stream, `/log/[slug]` pages, `type` and `project` frontmatter, drafts excluded, entries written by hand in the repo for now, first Vitest tests; Log section on the home page; brings back the Log nav item |
+| 5 | `feat/project-pages` | `/projects/[slug]`: card data + write-up note + optional log column; slim `Project` type, move OWAI and NBA case studies into notes; cards link to their page (restores v1's project URLs) |
+| 8 | `feat/resume-page` | First: content dates as `{ year, month }` instead of `"Jun 2025"` (typos caught by `tsc` at the exact line; drops `parseMonth`). Then `/resume` generated from the same data, with a print stylesheet; replaces the `/resume/` redirect |
+| 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
 | 6 | `feat/obsidian-syntax` | Callouts, wikilinks, image embeds (images next to notes, copied at build); figures with captions |
 | 7 | `feat/vault-sync` | `npm run sync-vault`: copy `publish: true` notes and their images from the vault to a branch and open a PR; later run by an agent |
-| 8 | `feat/resume-page` | `/resume` generated from the same data, with a print stylesheet |
-| 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
 | 10 | `feat/seo` | Per-page metadata, sitemap, robots.txt, RSS feed for the Log |
 | 11 | `feat/og-image` | Generated link-preview card |
-| 12 | `feat/theme-toggle` | Manual dark-mode switch on top of the system setting |
+| 12 | `feat/theme-toggle` | Light/dark switch (the site is always dark until then; light values wait in `globals.css`) |
 | 13 | `feat/interactive` | First interactive elements: `::chart` from data next to a note, `::demo` embed |
 
 ## Later / ideas
