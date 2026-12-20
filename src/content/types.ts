@@ -74,7 +74,8 @@ export type Project = {
   metrics: Metric[];
   stack: string[];
   links: Link[];
-  cover: ProjectImage;
+  /** Optional: cards show a plain block until a screenshot exists. */
+  cover?: ProjectImage;
   problem: string;
   approach: string[];
   results: string[];
