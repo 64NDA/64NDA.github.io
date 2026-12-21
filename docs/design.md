@@ -44,8 +44,21 @@ All three are free Google Fonts, self-hosted at build time by `next/font` (visit
 - **Timeline** (sidebar): drawn to scale, two tracks set by hand per entry (`track` in the content): long-term positions (degrees, long jobs) on the left, short-term ones (internships) on the right, so overlapping periods are visible. Colour by kind: education `highlight`, industry filled `accent`, research outlined `accent`. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
 - **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`).
 - **Project page:** status and dates, title, tagline, metric tiles, cover image; then the write-up (left) and an optional log, links and stack (right). Projects without a log just show links and stack.
-- **Log:** one stream of dated entries tagged `log` / `essay` / `note`, optionally linked to a project. Short logs show in full; essays and notes show a line and "Read →". Every entry has its own page.
+- **Writing stream** (home, under Projects): logs, notes and writing mixed, newest first, each with a pill (`log` / `note` / `writing`). Logs and notes show in full; writing shows its title, summary and "Read →". Every entry has its own page. What goes where: see [Writing](#writing).
 - Content width: 1040px for single-column pages, sidebar 300px + main 680px on the home page. On small screens the sidebar stacks above the main column.
+
+## Writing
+
+The folder says what a file is ([ADR 0004](adr/0004-content-folders.md)).
+
+| I'm writing… | File | Needs |
+|---|---|---|
+| Progress on a project | `src/content/projects/<project>/log/<YYYY-MM-DD>.md` | nothing (`title` optional) |
+| The project as a whole | `src/content/projects/<project>/writeup.md` | nothing |
+| A quick thought | `src/content/notes/<YYYY-MM-DD>.md` | nothing (`title` optional) |
+| A piece, short or long | `src/content/writing/<slug>.md` | `title`, `date` (`summary`, `project`, `tags` optional) |
+
+Two on one day: `2026-12-20-2.md`. `draft: true` keeps any entry off the site. Images sit next to the file. A log is one per milestone or chunk of work, not one per change.
 
 ## Components (Figma ↔ code)
 

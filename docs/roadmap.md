@@ -1,6 +1,6 @@
 # Roadmap
 
-A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Rows are in the order they'll be built; numbers stay fixed because code comments refer to them ("roadmap 4"). Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md), [ADR 0003 (Obsidian, Log, project pages)](adr/0003-obsidian-log-and-project-pages.md). Visual design: [design.md](design.md).
+A living list: reorder, add or drop items as the site evolves. Each item is one branch and one pull request. Rows are in the order they'll be built; numbers stay fixed because code comments refer to them ("roadmap 4"). Decisions behind it: [ADR 0001 (stack)](adr/0001-stack.md), [ADR 0002 (content model)](adr/0002-content-model.md), [ADR 0003 (Obsidian, Log, project pages)](adr/0003-obsidian-log-and-project-pages.md), [ADR 0004 (content folders)](adr/0004-content-folders.md). Visual design: [design.md](design.md).
 
 ## Goal
 
@@ -20,13 +20,13 @@ A personal site that is both a resume and a place to write: typed content data i
 
 | # | Branch | What |
 |---|---|---|
-| 4 | `feat/log` | Markdown renderer basics, `/log` stream, `/log/[slug]` pages, `type` and `project` frontmatter, drafts excluded, entries written by hand in the repo for now, first Vitest tests; Log section on the home page; brings back the Log nav item |
-| 5 | `feat/project-pages` | `/projects/[slug]`: card data + write-up note + optional log column; slim `Project` type, move OWAI and NBA case studies into notes; cards link to their page (restores v1's project URLs) |
+| 4 | `feat/log` | Content folders (ADR 0004) and `src/lib/content.ts`; Markdown renderer basics; pages for each log, note and piece of writing (`/projects/[p]/log/[id]`, `/notes/[id]`, `/writing/[slug]`); drafts excluded; entries written by hand in the repo for now; first Vitest tests; writing stream on the home page; brings back the Log nav item |
+| 5 | `feat/project-pages` | `/projects/[slug]`: card data + `writeup.md` + the project's logs; slim `Project` type, move OWAI and NBA case studies into write-ups; cards link to their page (restores v1's project URLs) |
 | 8 | `feat/resume-page` | First: content dates as `{ year, month }` instead of `"Jun 2025"` (typos caught by `tsc` at the exact line; drops `parseMonth`). Then `/resume` generated from the same data, with a print stylesheet; replaces the `/resume/` redirect |
 | 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
 | 6 | `feat/obsidian-syntax` | Callouts, wikilinks, image embeds (images next to notes, copied at build); figures with captions |
-| 7 | `feat/vault-sync` | `npm run sync-vault`: copy `publish: true` notes and their images from the vault to a branch and open a PR; later run by an agent |
-| 10 | `feat/seo` | Per-page metadata, sitemap, robots.txt, RSS feed for the Log |
+| 7 | `feat/vault-sync` | `npm run sync-vault`: copy `publish: true` notes and their images from the vault's matching folders (same tree as `src/content/`) to a branch and open a PR; later run by an agent |
+| 10 | `feat/seo` | Per-page metadata, sitemap, robots.txt, RSS feed for the writing stream |
 | 11 | `feat/og-image` | Generated link-preview card |
 | 12 | `feat/theme-toggle` | Light/dark switch (the site is always dark until then; light values wait in `globals.css`) |
 | 13 | `feat/interactive` | First interactive elements: `::chart` from data next to a note, `::demo` embed |

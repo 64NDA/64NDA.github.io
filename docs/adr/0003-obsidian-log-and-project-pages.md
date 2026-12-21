@@ -1,6 +1,6 @@
 # 3. Obsidian as the writing source, a Log, and project pages
 
-- Status: accepted
+- Status: accepted; routes, entry types and file layout amended by [ADR 0004](0004-content-folders.md)
 - Date: 2026-12-18
 - Deciders: Albert Zhou
 - Amends: [ADR 0002](0002-content-model.md) (routes, custom-element syntax, where project case studies live)
