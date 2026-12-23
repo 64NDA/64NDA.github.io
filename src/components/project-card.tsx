@@ -1,22 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@/content/types";
+import { cardBacking, getProjectLogs, getWriteup, projectHref } from "@/lib/content";
 
 // Home page project card (Figma "Project card v2", 332 × 314): cover, title, tagline,
-// headline number, status. Links to the project's first link (GitHub) until project pages
-// exist (roadmap 5); the "log · N entries" footer comes with them.
+// headline number; footer with status and what's behind the card. Links to the project page.
 
 const STATUS_MARK: Record<Project["status"], string> = { active: "●", finished: "✓" };
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, tagline, metrics, status, links, cover } = project;
+  const { slug, title, tagline, metrics, status, cover } = project;
   const metric = metrics[0];
-  const href = links[0]?.href;
+  const backing = cardBacking({ logs: getProjectLogs(slug).length, hasWriteup: getWriteup(slug) !== undefined });
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      href={projectHref(slug)}
       className="group flex flex-col overflow-hidden rounded-md bg-surface transition-colors hover:bg-border/60"
     >
       {/* Projects without a screenshot yet show just this block. */}
@@ -42,10 +41,13 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
         )}
 
-        <p className="mt-auto pt-3 font-mono text-small text-accent">
-          {STATUS_MARK[status]} {status}
+        <p className="mt-auto flex justify-between gap-3 pt-3 font-mono text-small">
+          <span className="text-accent">
+            {STATUS_MARK[status]} {status}
+          </span>
+          <span className="text-muted">{backing}</span>
         </p>
       </div>
-    </a>
+    </Link>
   );
 }

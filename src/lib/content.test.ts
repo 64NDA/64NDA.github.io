@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { projects } from "@/content/projects";
-import { entryHref, getStream, getWriteup, parseDated, parseWriteup, parseWriting } from "./content";
+import {
+  cardBacking,
+  entryHref,
+  getStream,
+  getWriteup,
+  parseDated,
+  parseWriteup,
+  parseWriting,
+} from "./content";
 
 describe("parseDated (logs and notes)", () => {
   test("the date comes from the filename; frontmatter is optional", () => {
@@ -65,6 +73,13 @@ describe("write-ups", () => {
   test("every real project's write-up loads", () => {
     for (const p of projects) expect(() => getWriteup(p.slug)).not.toThrow();
   });
+});
+
+test("what's behind a project card", () => {
+  expect(cardBacking({ logs: 1, hasWriteup: true })).toBe("log · 1 entry");
+  expect(cardBacking({ logs: 12, hasWriteup: false })).toBe("log · 12 entries");
+  expect(cardBacking({ logs: 0, hasWriteup: true })).toBe("write-up");
+  expect(cardBacking({ logs: 0, hasWriteup: false })).toBe("summary");
 });
 
 test("all real content loads, and every item has a page URL", () => {

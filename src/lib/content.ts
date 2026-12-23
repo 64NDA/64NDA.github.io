@@ -55,6 +55,20 @@ export type StreamItem =
   | ({ kind: "note" } & DatedEntry)
   | ({ kind: "writing" } & WritingEntry);
 
+/** A project's page. */
+export function projectHref(project: string): string {
+  return `/projects/${project}/`;
+}
+
+/**
+ * What's behind a project card (docs/design.md): its log if it has one, else its write-up,
+ * else only the summary. Pure, so it's tested without files.
+ */
+export function cardBacking({ logs, hasWriteup }: { logs: number; hasWriteup: boolean }): string {
+  if (logs > 0) return `log · ${logs} ${logs === 1 ? "entry" : "entries"}`;
+  return hasWriteup ? "write-up" : "summary";
+}
+
 /** The page an item lives on. Trailing slash: the site is exported with `trailingSlash: true`. */
 export function entryHref(item: StreamItem): string {
   switch (item.kind) {
