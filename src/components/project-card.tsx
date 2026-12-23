@@ -3,7 +3,7 @@ import type { Project } from "@/content/types";
 
 // Home page project card (Figma "Project card v2", 332 × 314): cover, title, tagline,
 // headline number, status. Links to the project's first link (GitHub) until project pages
-// exist (roadmap 5); the "log · N entries" footer waits for the Log (roadmap 4).
+// exist (roadmap 5); the "log · N entries" footer comes with them.
 
 const STATUS_MARK: Record<Project["status"], string> = { active: "●", finished: "✓" };
 
@@ -19,14 +19,17 @@ export function ProjectCard({ project }: { project: Project }) {
       rel="noreferrer"
       className="group flex flex-col overflow-hidden rounded-md bg-surface transition-colors hover:bg-border/60"
     >
+      {/* Projects without a screenshot yet show just this block. */}
       <div className="relative aspect-[2/1] bg-border">
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          fill
-          sizes="(min-width: 1024px) 332px, 100vw"
-          className="object-cover object-top"
-        />
+        {cover && (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            sizes="(min-width: 1024px) 332px, 100vw"
+            className="object-cover object-top"
+          />
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">

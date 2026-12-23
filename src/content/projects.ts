@@ -1,3 +1,4 @@
+import { site } from "./profile";
 import type { OtherWork, Project } from "./types";
 
 // Order here is the order on the home page.
@@ -82,6 +83,27 @@ export const projects: Project[] = [
         caption: "Track record: every season predicted by a model trained only on earlier seasons.",
       },
     ],
+  },
+  {
+    slug: "website",
+    title: "This website",
+    tagline: "Resume, projects and notes from one source of data",
+    period: "Dec 2026 – now",
+    status: "active",
+    role: "Personal project",
+    summary:
+      "A static Next.js site on GitHub Pages. Experience, education and projects are typed data in the repo, " +
+      "and every page is generated from them; writing will come from Obsidian through reviewed pull requests.",
+    metrics: [],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod", "GitHub Actions", "Figma"],
+    links: [{ label: "Source on GitHub", href: site.repo }],
+    problem:
+      "The first version was generated in one go and I couldn't explain most of it, so I couldn't safely change it.",
+    approach: [
+      "Rebuilt from an empty create-next-app, one branch and pull request per step, with decision records for anything not obvious.",
+      "Content as typed data, validated at build time, so the home page, resume and PDF can't disagree.",
+    ],
+    results: ["Home page with a two-track timeline, project cards and this Log; deploys on every push to main."],
   },
 ];
 
