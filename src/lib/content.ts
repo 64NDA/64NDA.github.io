@@ -116,8 +116,16 @@ export function getProjectLogs(project: string): DatedEntry[] {
   return getDated(`projects/${project}/log`);
 }
 
+export function getProjectLog(project: string, id: string): DatedEntry | undefined {
+  return getProjectLogs(project).find((e) => e.id === id);
+}
+
 export function getNotes(): DatedEntry[] {
   return getDated("notes");
+}
+
+export function getNote(id: string): DatedEntry | undefined {
+  return getNotes().find((e) => e.id === id);
 }
 
 export function getWriting(): WritingEntry[] {
