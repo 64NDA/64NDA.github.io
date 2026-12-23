@@ -3,7 +3,7 @@ import type { Project } from "@/content/types";
 
 // Home page project card (Figma "Project card v2", 332 × 314): cover, title, tagline,
 // headline number, status. Links to the project's first link (GitHub) until project pages
-// exist (roadmap 5); the "log · N entries" footer waits for the Log (roadmap 4).
+// exist (roadmap 5); the "log · N entries" footer comes with them.
 
 const STATUS_MARK: Record<Project["status"], string> = { active: "●", finished: "✓" };
 

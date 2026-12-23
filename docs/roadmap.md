@@ -15,12 +15,12 @@ A personal site that is both a resume and a place to write: typed content data i
 | 1b | `design/foundations` | Design prototyped in Figma; `docs/design.md`; ADR 0003; colours (Dusk & peach, light and dark) and fonts (Source Serif 4 / Source Sans 3 / JetBrains Mono) in `globals.css` and `layout.tsx` |
 | 2 | `feat/home` | Home page per design: sidebar (name, nav, links, two-track timeline to scale, server-rendered), project cards; always dark; bare root layout, header/footer removed; `track`, `timeline`, `timelineLabel` and `status` in the content |
 | 3 | `chore/deploy-on-push` | Deploy on every push to `main` and monthly (v1 site replaced); `/resume/` redirects to the PDF and the Log nav item is hidden until their pages exist |
+| 4 | `feat/log` | Content folders (ADR 0004) and `src/lib/content.ts`; Markdown renderer; pages for each log, note and piece of writing; writing stream on the home page (excerpts, Log nav → `#log`); "This website" project and its first log; Vitest (`npm test`, in CI) |
 
 ## Next
 
 | # | Branch | What |
 |---|---|---|
-| 4 | `feat/log` | Content folders (ADR 0004) and `src/lib/content.ts`; Markdown renderer basics; pages for each log, note and piece of writing (`/projects/[p]/log/[id]`, `/notes/[id]`, `/writing/[slug]`); drafts excluded; entries written by hand in the repo for now; first Vitest tests; writing stream on the home page; brings back the Log nav item |
 | 5 | `feat/project-pages` | `/projects/[slug]`: card data + `writeup.md` + the project's logs; slim `Project` type, move OWAI and NBA case studies into write-ups; cards link to their page (restores v1's project URLs) |
 | 8 | `feat/resume-page` | First: content dates as `{ year, month }` instead of `"Jun 2025"` (typos caught by `tsc` at the exact line; drops `parseMonth`). Then `/resume` generated from the same data, with a print stylesheet; replaces the `/resume/` redirect |
 | 9 | `feat/resume-pdf` | CI prints `/resume` to PDF with Playwright, replacing the hand-exported PDF |
