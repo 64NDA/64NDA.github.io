@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { entryHref, getStream, parseDated, parseWriting } from "./content";
+import { projects } from "@/content/projects";
+import { entryHref, getStream, getWriteup, parseDated, parseWriteup, parseWriting } from "./content";
 
 describe("parseDated (logs and notes)", () => {
   test("the date comes from the filename; frontmatter is optional", () => {
@@ -43,6 +44,26 @@ describe("parseWriting", () => {
     expect(() => parseWriting("w/a.md", "a", `---\ntitle: A\ndate: 2026-12-01\nproject: nope\n---\n`)).toThrow(
       /project slug/,
     );
+  });
+});
+
+describe("write-ups", () => {
+  test("plain Markdown, trimmed", () => {
+    expect(parseWriteup("w.md", "\n## The problem\n\nText.\n\n")).toBe("## The problem\n\nText.");
+  });
+
+  test("frontmatter is refused, naming the file", () => {
+    expect(() => parseWriteup("src/content/projects/owai/writeup.md", "---\ntitle: x\n---\nText")).toThrow(
+      /owai\/writeup\.md has frontmatter/,
+    );
+  });
+
+  test("unknown projects fail", () => {
+    expect(() => getWriteup("nope")).toThrow(/Unknown project/);
+  });
+
+  test("every real project's write-up loads", () => {
+    for (const p of projects) expect(() => getWriteup(p.slug)).not.toThrow();
   });
 });
 

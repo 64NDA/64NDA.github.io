@@ -76,9 +76,7 @@ export type Project = {
   links: Link[];
   /** Optional: cards show a plain block until a screenshot exists. */
   cover?: ProjectImage;
-  problem: string;
-  approach: string[];
-  results: string[];
+  /** Shown under the write-up until images can sit in the Markdown itself (roadmap 6). */
   gallery?: ProjectImage[];
 };
 

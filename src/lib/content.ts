@@ -6,6 +6,7 @@ import { projects } from "@/content/projects";
 
 // Writing on the site (ADR 0004). The folder says what a file is, so frontmatter stays small:
 //
+//   src/content/projects/<project>/writeup.md            the project's write-up     (no frontmatter)
 //   src/content/projects/<project>/log/<YYYY-MM-DD>.md   progress log on a project  (dated)
 //   src/content/notes/<YYYY-MM-DD>.md                    short published thought    (dated)
 //   src/content/writing/<slug>.md                        titled piece, short or long
@@ -149,6 +150,25 @@ export function getWriting(): WritingEntry[] {
 
 export function getWritingEntry(slug: string): WritingEntry | undefined {
   return getWriting().find((e) => e.slug === slug);
+}
+
+/**
+ * A project's write-up (src/content/projects/<project>/writeup.md), or undefined if it has none.
+ * Write-ups have no frontmatter (ADR 0004): the card data lives in projects.ts.
+ */
+export function getWriteup(project: string): string | undefined {
+  if (!projectSlugs.includes(project)) throw new Error(`Unknown project "${project}"`);
+  const file = path.join(CONTENT_DIR, "projects", project, "writeup.md");
+  if (!fs.existsSync(file)) return undefined;
+  return parseWriteup(`src/content/projects/${project}/writeup.md`, fs.readFileSync(file, "utf8"));
+}
+
+/** Parse a write-up's text. Pure, like parseDated. */
+export function parseWriteup(file: string, text: string): string {
+  if (matter.test(text)) {
+    throw new Error(`${file} has frontmatter; write-ups don't take any (the card data is in projects.ts)`);
+  }
+  return text.trim();
 }
 
 /** Every log, note and piece of writing, newest first, each tagged with its kind (the pill). */
