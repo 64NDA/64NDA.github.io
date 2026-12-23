@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Pill } from "@/components/stream-item";
-import type { StreamItem } from "@/lib/content";
+import { projectHref, type StreamItem } from "@/lib/content";
 import { formatDay } from "@/lib/dates";
 import { Markdown } from "@/lib/markdown";
 import { getProject } from "@/content/projects";
@@ -16,8 +17,11 @@ export function EntryArticle({ entry }: { entry: StreamItem }) {
       <p className="flex flex-wrap items-center gap-3 font-mono text-small text-muted">
         <time dateTime={entry.date.toISOString().slice(0, 10)}>{day}</time>
         <Pill kind={entry.kind} />
-        {/* Plain text until project pages exist (roadmap 5); then it links to /projects/<slug>/. */}
-        {project && <span>→ {project.title}</span>}
+        {project && (
+          <Link href={projectHref(project.slug)} className="hover:text-accent">
+            → {project.title}
+          </Link>
+        )}
       </p>
 
       <h1 className="mt-4 font-serif text-h1 font-semibold">{entry.title ?? day}</h1>

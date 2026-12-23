@@ -1,7 +1,8 @@
 import { site } from "./profile";
 import type { OtherWork, Project } from "./types";
 
-// Order here is the order on the home page.
+// Order here is the order on the home page. Card and page data only: each project's long-form
+// text is its write-up, src/content/projects/<slug>/writeup.md.
 export const projects: Project[] = [
   {
     slug: "owai",
@@ -24,20 +25,6 @@ export const projects: Project[] = [
       src: "/projects/owai-splash.webp",
       alt: "OWAI app: analysis settings beside an Overwatch match video, with a detected event captioned on screen.",
     },
-    problem:
-      "Reviewing your own footage is the most useful thing a competitive player can do, and the most tedious. " +
-      "General-purpose chatbots can talk about the game, but they haven't seen your match, so their advice is generic.",
-    approach: [
-      "Computer-vision modules read the footage frame by frame: YOLO models detect heroes and classify teams, and a mix of detection and OCR reads the kill feed and HUD (health, ultimate charge, ability cooldowns).",
-      "A video processor runs the modules, and a data aggregator turns their raw output into a structured timeline of in-game events.",
-      "A retrieval-augmented pipeline grounds the LLM in that timeline and a game-knowledge vector store (FAISS), so its advice refers to specific moments in the match.",
-      "User testing led to clickable timestamps and captions that link each piece of advice to the footage it refers to.",
-    ],
-    results: [
-      "In player ratings, its coaching was preferred over a baseline LLM 87% of the time.",
-      "It averaged 4.8/5 in user testing.",
-      "The dissertation received a First-Class mark.",
-    ],
   },
   {
     slug: "nba-match-predictor",
@@ -60,22 +47,6 @@ export const projects: Project[] = [
       src: "/projects/nba-matchup.webp",
       alt: "Matchup explorer: Boston at the LA Lakers, with a 57% win chance for Boston, a predicted 111–109 score and Elo history.",
     },
-    problem:
-      "Most game predictors work from team-level form and miss what matters most on the night: who is actually " +
-      "playing. A team without its star is a different team, and the official injury report says so before tip-off.",
-    approach: [
-      "Player impact: a ridge regression (RAPM) over about 423k ten-man stints rebuilt from play-by-play substitutions. Low-minute players are shrunk toward a box-score prior, and ratings are refit weekly using only earlier games.",
-      "Availability: a LightGBM model turns the official injury report, as it stood an hour before tip-off, into each player's chance of playing.",
-      "Team strength: ratings are weighted by expected minutes, with absent players' minutes redistributed. Rosters are time-correct, rebuilt from the NBA's dated trades, signings and waivers.",
-      "A ridge combiner blends the player projection with Elo, home court, rest and travel to predict margin and total, so the predicted score always agrees with the pick.",
-    ],
-    results: [
-      "67.1% accuracy and 0.606 log-loss across 2021-22 to 2024-25, against 64.8% for Elo alone.",
-      "69.0% on the held-out 2025-26 season.",
-      "The log-loss gain over the previous version is 8 standard errors on the walk-forward. A change was kept only if it beat 2 SE.",
-      "34 automated tests, including look-ahead checks that rebuild every feature from truncated data, and train/serve parity.",
-      "Ideas that didn't help (style matchups, recent form, neural-net second opinions) are reported, not hidden.",
-    ],
     gallery: [
       {
         src: "/projects/nba-track-record.webp",
@@ -97,13 +68,6 @@ export const projects: Project[] = [
     metrics: [],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod", "GitHub Actions", "Figma"],
     links: [{ label: "Source on GitHub", href: site.repo }],
-    problem:
-      "The first version was generated in one go and I couldn't explain most of it, so I couldn't safely change it.",
-    approach: [
-      "Rebuilt from an empty create-next-app, one branch and pull request per step, with decision records for anything not obvious.",
-      "Content as typed data, validated at build time, so the home page, resume and PDF can't disagree.",
-    ],
-    results: ["Home page with a two-track timeline, project cards and this Log; deploys on every push to main."],
   },
 ];
 

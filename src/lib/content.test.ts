@@ -1,5 +1,14 @@
 import { describe, expect, test } from "vitest";
-import { entryHref, getStream, parseDated, parseWriting } from "./content";
+import { projects } from "@/content/projects";
+import {
+  cardBacking,
+  entryHref,
+  getStream,
+  getWriteup,
+  parseDated,
+  parseWriteup,
+  parseWriting,
+} from "./content";
 
 describe("parseDated (logs and notes)", () => {
   test("the date comes from the filename; frontmatter is optional", () => {
@@ -44,6 +53,33 @@ describe("parseWriting", () => {
       /project slug/,
     );
   });
+});
+
+describe("write-ups", () => {
+  test("plain Markdown, trimmed", () => {
+    expect(parseWriteup("w.md", "\n## The problem\n\nText.\n\n")).toBe("## The problem\n\nText.");
+  });
+
+  test("frontmatter is refused, naming the file", () => {
+    expect(() => parseWriteup("src/content/projects/owai/writeup.md", "---\ntitle: x\n---\nText")).toThrow(
+      /owai\/writeup\.md has frontmatter/,
+    );
+  });
+
+  test("unknown projects fail", () => {
+    expect(() => getWriteup("nope")).toThrow(/Unknown project/);
+  });
+
+  test("every real project's write-up loads", () => {
+    for (const p of projects) expect(() => getWriteup(p.slug)).not.toThrow();
+  });
+});
+
+test("what's behind a project card", () => {
+  expect(cardBacking({ logs: 1, hasWriteup: true })).toBe("log · 1 entry");
+  expect(cardBacking({ logs: 12, hasWriteup: false })).toBe("log · 12 entries");
+  expect(cardBacking({ logs: 0, hasWriteup: true })).toBe("write-up");
+  expect(cardBacking({ logs: 0, hasWriteup: false })).toBe("summary");
 });
 
 test("all real content loads, and every item has a page URL", () => {

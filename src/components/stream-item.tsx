@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getProject } from "@/content/projects";
-import { entryHref, type StreamItem } from "@/lib/content";
+import { entryHref, projectHref, type StreamItem } from "@/lib/content";
 import { formatDay } from "@/lib/dates";
 import { excerpt } from "@/lib/markdown";
 
@@ -47,8 +47,11 @@ export function StreamItemRow({ item }: { item: StreamItem }) {
           <p className={`mt-1 line-clamp-2 text-small ${heading ? "text-muted" : "text-foreground"}`}>{text}</p>
         )}
         <p className="mt-1 flex flex-wrap gap-x-4 text-small">
-          {/* Plain text until project pages exist (roadmap 5). */}
-          {projectLine && <span className="text-muted">→ {project.title}</span>}
+          {projectLine && (
+            <Link href={projectHref(project.slug)} className="text-muted hover:text-accent">
+              → {project.title}
+            </Link>
+          )}
           <Link href={href} className="text-accent hover:underline">
             Read →
           </Link>

@@ -42,8 +42,8 @@ All three are free Google Fonts, self-hosted at build time by `next/font` (visit
 
 - **Home:** two columns. A **sidebar** (name, one line, nav: Projects / Log / Resume, links, timeline) and a **main column** (project cards, then the latest Log entries). The sidebar scrolls with the page for now; making it stick once its bottom is in view is later polish.
 - **Timeline** (sidebar): drawn to scale, two tracks set by hand per entry (`track` in the content): long-term positions (degrees, long jobs) on the left, short-term ones (internships) on the right, so overlapping periods are visible. Colour by kind: education `highlight`, industry filled `accent`, research outlined `accent`. Year gridlines and a "now" marker; no legend. Built from `experience.ts` and `education` in `profile.ts`.
-- **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`).
-- **Project page:** status and dates, title, tagline, metric tiles, cover image; then the write-up (left) and an optional log, links and stack (right). Projects without a log just show links and stack.
+- **Project cards:** cover image, title, tagline, one headline number (`highlight`), footer with status (`● active` / `✓ finished`) and what's behind the card (`log · 12 entries`, `write-up`, `summary`). The whole card links to the project page.
+- **Project page** (`/projects/<slug>/`, 1040px): "← Projects" header; status and dates, title, tagline, up to three metric tiles, cover at its own aspect ratio (none if the project has no screenshot); then the write-up (640px, from `writeup.md`, the summary if there is none) with the gallery under it, and a side column (336px) with the log on a rail (only if the project has logs), links and stack. The side column drops below the write-up on small screens.
 - **Writing stream** (home, under Projects): logs, notes and writing mixed, newest first, each with a pill (`log` / `note` / `writing`). Each shows a two-line excerpt (writing: its summary; otherwise the first paragraph) and "Read →"; the full text is on the entry's own page. Untitled logs are headed by their project's name, untitled notes by their text. All entries for now; the latest few plus an index page once it grows. The sidebar's Log links to `#log`. What goes where: see [Writing](#writing).
 - Content width: 1040px for single-column pages, sidebar 300px + main 680px on the home page. On small screens the sidebar stacks above the main column.
 
@@ -68,4 +68,6 @@ Two on one day: `2026-12-20-2.md`. `draft: true` keeps any entry off the site. I
 | Text styles | `--text-*` sizes in `globals.css`, `--font-*` families |
 | Project card v2 | `src/components/project-card.tsx` |
 | Timeline (sidebar) | `src/components/timeline.tsx` |
-| Sidebar | `src/components/sidebar.tsx` (home page; other pages get their own header later) |
+| Sidebar | `src/components/sidebar.tsx` (home page) |
+| Page header | `src/components/page-header.tsx` (entry and project pages) |
+| Project page | `src/app/(project)/projects/[project]/page.tsx` |
