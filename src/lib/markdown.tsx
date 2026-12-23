@@ -56,6 +56,19 @@ const components: Partial<Components> = {
   td: (props) => <td className="border-b border-border py-2 pr-4 align-top" {...props} />,
 };
 
+type TextNode = { type: string; value?: string; children?: TextNode[] };
+
+function plainText(node: TextNode): string {
+  return node.value ?? (node.children ?? []).map(plainText).join("");
+}
+
+/** The first paragraph as plain text (formatting and links dropped), for streams. */
+export function excerpt(source: string): string {
+  const tree: TextNode = processor.parse(source);
+  const first = tree.children?.find((n) => n.type === "paragraph");
+  return first ? plainText(first).replace(/\s+/g, " ").trim() : "";
+}
+
 /** Render one entry's Markdown body. */
 export function Markdown({ source }: { source: string }) {
   const tree = processor.runSync(processor.parse(source));

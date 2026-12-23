@@ -54,6 +54,18 @@ export type StreamItem =
   | ({ kind: "note" } & DatedEntry)
   | ({ kind: "writing" } & WritingEntry);
 
+/** The page an item lives on. Trailing slash: the site is exported with `trailingSlash: true`. */
+export function entryHref(item: StreamItem): string {
+  switch (item.kind) {
+    case "log":
+      return `/projects/${item.project}/log/${item.id}/`;
+    case "note":
+      return `/notes/${item.id}/`;
+    case "writing":
+      return `/writing/${item.slug}/`;
+  }
+}
+
 function parseFrontmatter<T extends z.ZodType>(schema: T, file: string, text: string) {
   const { data, content } = matter(text);
   const result = schema.safeParse(data);

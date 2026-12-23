@@ -2,10 +2,10 @@ import { Timeline } from "@/components/timeline";
 import { profile } from "@/content/profile";
 
 // Home page sidebar (Figma "Home v2 · dark", "Sidebar (sticky)"): who, nav, links, timeline.
-// Plain <a>: #projects is on this page and the resume is a PDF.
-// Log ("/log/", next/link) comes back with the Log itself (roadmap 4).
+// Plain <a>: #projects and #log are on this page and the resume is a PDF.
 const nav = [
   { label: "Projects", href: "#projects" },
+  { label: "Log", href: "#log" },
   // Straight to the PDF until /resume exists (roadmap 8).
   { label: "Resume", href: profile.resumePdf },
 ];
